@@ -10,8 +10,6 @@ data/*.csv
 data/*.png
 screenshots/
 
-# 개인 설정 (예시 파일만 올림)
-config/joint_map.json
 
 # macOS
 .DS_Store

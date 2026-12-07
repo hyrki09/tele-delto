@@ -1,0 +1,129 @@
+{
+  "_설명": [
+    "Level 2용: ROS 2 드라이버(dg5f_driver)의 관절 이름(rj_dg_*) 버전.",
+    "테솔로 튜토리얼 hand_command_bridge 의 hand_target 토픽으로 보낼 때 사용.",
+    "매핑 값은 joint_map.dg5f_right.json 과 같아요. 한쪽을 튜닝하면 다른 쪽도 맞춰주세요."
+  ],
+  "joints": [
+    {
+      "robot_joint": "rj_dg_1_1",
+      "human": null,
+      "gain": 1.0,
+      "offset": 0.5
+    },
+    {
+      "robot_joint": "rj_dg_1_2",
+      "human": "thumb_1",
+      "gain": -2.0,
+      "offset": 0.0
+    },
+    {
+      "robot_joint": "rj_dg_1_3",
+      "human": "thumb_2",
+      "gain": 1.0,
+      "offset": 0.0
+    },
+    {
+      "robot_joint": "rj_dg_1_4",
+      "human": "thumb_3",
+      "gain": 1.0,
+      "offset": 0.0
+    },
+    {
+      "robot_joint": "rj_dg_2_1",
+      "human": null,
+      "gain": 1.0,
+      "offset": 0.0
+    },
+    {
+      "robot_joint": "rj_dg_2_2",
+      "human": "index_1",
+      "gain": 1.0,
+      "offset": 0.0
+    },
+    {
+      "robot_joint": "rj_dg_2_3",
+      "human": "index_2",
+      "gain": 1.0,
+      "offset": 0.0
+    },
+    {
+      "robot_joint": "rj_dg_2_4",
+      "human": "index_3",
+      "gain": 1.0,
+      "offset": 0.0
+    },
+    {
+      "robot_joint": "rj_dg_3_1",
+      "human": null,
+      "gain": 1.0,
+      "offset": 0.0
+    },
+    {
+      "robot_joint": "rj_dg_3_2",
+      "human": "middle_1",
+      "gain": 1.0,
+      "offset": 0.0
+    },
+    {
+      "robot_joint": "rj_dg_3_3",
+      "human": "middle_2",
+      "gain": 1.0,
+      "offset": 0.0
+    },
+    {
+      "robot_joint": "rj_dg_3_4",
+      "human": "middle_3",
+      "gain": 1.0,
+      "offset": 0.0
+    },
+    {
+      "robot_joint": "rj_dg_4_1",
+      "human": null,
+      "gain": 1.0,
+      "offset": 0.0
+    },
+    {
+      "robot_joint": "rj_dg_4_2",
+      "human": "ring_1",
+      "gain": 1.0,
+      "offset": 0.0
+    },
+    {
+      "robot_joint": "rj_dg_4_3",
+      "human": "ring_2",
+      "gain": 1.0,
+      "offset": 0.0
+    },
+    {
+      "robot_joint": "rj_dg_4_4",
+      "human": "ring_3",
+      "gain": 1.0,
+      "offset": 0.0
+    },
+    {
+      "robot_joint": "rj_dg_5_1",
+      "human": null,
+      "gain": 1.0,
+      "offset": 0.0
+    },
+    {
+      "robot_joint": "rj_dg_5_2",
+      "human": null,
+      "gain": 1.0,
+      "offset": 0.0
+    },
+    {
+      "robot_joint": "rj_dg_5_3",
+      "human": "pinky_1",
+      "gain": 1.0,
+      "offset": 0.0
+    },
+    {
+      "robot_joint": "rj_dg_5_4",
+      "human": "pinky_2",
+      "gain": 1.0,
+      "offset": 0.0
+    }
+  ]
+}

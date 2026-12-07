@@ -1,0 +1,36 @@
+{
+  "_설명": [
+    "DG-5F 오른손(tesollo_model/dg5f/dg5f_right.xml, MuJoCo용 관절 이름) 기본 매핑.",
+    "손가락 번호: 1=엄지, 2=검지, 3=중지, 4=약지, 5=새끼 (모델을 렌더링해서 확인).",
+    "검지~약지: _1=옆으로 벌리기, _2=뿌리 굽힘, _3=가운데 굽힘, _4=끝 굽힘 (양수 = 손바닥 쪽).",
+    "새끼: _1=손바닥 오므리기, _2=옆으로 벌리기, _3/_4=굽힘 (추정 - make view로 확인하세요).",
+    "엄지: 사람과 관절 구조가 달라서 아래 값은 출발점일 뿐이에요. 튜닝 과정을 DEVLOG에 기록하세요.",
+    "벌리기 관절(human=null)은 아직 0으로 고정. Level 2에서 벌림 각도를 계산해 연결하세요."
+  ],
+  "joints": [
+    {"robot_joint": "joint_1_1", "human": null,      "gain": 1.0,  "offset": 0.5},
+    {"robot_joint": "joint_1_2", "human": "thumb_1", "gain": -2.0, "offset": 0.0},
+    {"robot_joint": "joint_1_3", "human": "thumb_2", "gain": 1.0,  "offset": 0.0},
+    {"robot_joint": "joint_1_4", "human": "thumb_3", "gain": 1.0,  "offset": 0.0},
+
+    {"robot_joint": "joint_2_1", "human": null,      "gain": 1.0,  "offset": 0.0},
+    {"robot_joint": "joint_2_2", "human": "index_1", "gain": 1.0,  "offset": 0.0},
+    {"robot_joint": "joint_2_3", "human": "index_2", "gain": 1.0,  "offset": 0.0},
+    {"robot_joint": "joint_2_4", "human": "index_3", "gain": 1.0,  "offset": 0.0},
+
+    {"robot_joint": "joint_3_1", "human": null,       "gain": 1.0, "offset": 0.0},
+    {"robot_joint": "joint_3_2", "human": "middle_1", "gain": 1.0, "offset": 0.0},
+    {"robot_joint": "joint_3_3", "human": "middle_2", "gain": 1.0, "offset": 0.0},
+    {"robot_joint": "joint_3_4", "human": "middle_3", "gain": 1.0, "offset": 0.0},
+
+    {"robot_joint": "joint_4_1", "human": null,     "gain": 1.0, "offset": 0.0},
+    {"robot_joint": "joint_4_2", "human": "ring_1", "gain": 1.0, "offset": 0.0},
+    {"robot_joint": "joint_4_3", "human": "ring_2", "gain": 1.0, "offset": 0.0},
+    {"robot_joint": "joint_4_4", "human": "ring_3", "gain": 1.0, "offset": 0.0},
+
+    {"robot_joint": "joint_5_1", "human": null,      "gain": 1.0, "offset": 0.0},
+    {"robot_joint": "joint_5_2", "human": null,      "gain": 1.0, "offset": 0.0},
+    {"robot_joint": "joint_5_3", "human": "pinky_1", "gain": 1.0, "offset": 0.0},
+    {"robot_joint": "joint_5_4", "human": "pinky_2", "gain": 1.0, "offset": 0.0}
+  ]
+}

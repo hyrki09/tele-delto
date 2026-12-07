@@ -6,10 +6,10 @@
     python webcam_demo.py --udp 127.0.0.1:9870
 
     # 터미널 2: UDP 수신 -> 관절 매핑 -> MuJoCo 화면 (macOS는 mjpython 필수)
-    mjpython teleop_mujoco.py <모델 파일> --map config/joint_map.json
+    mjpython teleop_mujoco.py ../tesollo_model/dg5f/dg5f_right.xml --map config/joint_map.dg5f_right.json
 
 화면 없이 테스트할 때:
-    python teleop_mujoco.py <모델 파일> --map config/joint_map.json --headless 5
+    python teleop_mujoco.py ../tesollo_model/dg5f/dg5f_right.xml --map config/joint_map.dg5f_right.json --headless 5
 """
 from __future__ import annotations
 
@@ -65,7 +65,7 @@ class Teleop:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("model_path")
-    parser.add_argument("--map", default="config/joint_map.json", help="관절 매핑 설정 파일")
+    parser.add_argument("--map", default="config/joint_map.dg5f_right.json", help="관절 매핑 설정 파일")
     parser.add_argument("--udp", default="127.0.0.1:9870", help="수신 주소")
     parser.add_argument("--headless", type=float, default=0.0, help="화면 없이 N초 실행 후 통계 출력")
     args = parser.parse_args()

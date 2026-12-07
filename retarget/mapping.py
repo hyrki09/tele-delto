@@ -1,7 +1,7 @@
 """
 사람 손가락 각도(index_1 등) -> 로봇 관절 이름과 값으로 바꾸는 매핑.
 
-매핑 규칙은 코드에 박지 않고 JSON 설정 파일(config/joint_map.json)로 분리했어요.
+매핑 규칙은 코드에 박지 않고 JSON 설정 파일(config/joint_map.dg5f_right.json)로 분리했어요.
   - 로봇 모델이 바뀌어도(DG-5F -> DG-4F 등) 코드 수정 없이 설정만 바꾸면 되고
   - 면접에서 "설정과 로직을 분리했다"고 설명하기 좋아요.
 이 모듈도 MuJoCo/ROS에 의존하지 않아요. 관절 범위는 dict로 받습니다.
@@ -41,7 +41,7 @@ class JointMapper:
             raise ValueError(
                 f"모델에 없는 관절 이름: {unknown}\n"
                 f"모델의 관절 목록: {sorted(joint_ranges)}\n"
-                "-> mujoco_inspect.py --list 결과를 보고 config/joint_map.json 을 고쳐주세요."
+                "-> mujoco_inspect.py --list 결과를 보고 config/joint_map.dg5f_right.json 을 고쳐주세요."
             )
         self.rules = rules
         self.ranges = joint_ranges

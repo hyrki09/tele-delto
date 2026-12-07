@@ -1,5 +1,7 @@
-mediapipe>=0.10.14
-opencv-python
+# OpenCV(cv2)는 mediapipe가 opencv-contrib-python 으로 같이 설치해요.
+# opencv-python 을 따로 적으면 cv2가 두 벌 설치되어 충돌할 수 있어서 넣지 않았어요.
+# mediapipe 의 정확한 버전은 scripts/setup_mac.sh 가 macOS 버전을 보고 골라요.
+mediapipe>=0.10.15
 numpy
 pandas
 matplotlib

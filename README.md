@@ -14,6 +14,10 @@
 "사람 손 → 로봇 손" 동작 변환(retargeting)과 데이터 수집 흐름을 직접 구현해 보는 것이 목표입니다.
 백테스팅 플랫폼을 만들며 익힌 **시계열 데이터 기록 → 재생 → 지표 평가** 방식을 로봇 데이터에 적용했습니다.
 
+테솔로 공식 튜토리얼([tesollo_ros2_tutorial_example](https://github.com/tesollodelto/tesollo_ros2_tutorial_example))은
+상위 리타게팅 노드가 보낸 관절 목표를 `hand_command_bridge`가 받아 컨트롤러로 전달하는 구조이고,
+리타게팅 노드 자리는 테스트용 `fake_target`으로 채워져 있습니다. 이 프로젝트의 목표는 **그 자리를 실제 사람 손 입력으로 대체**하는 것입니다.
+
 ## 구조
 
 ```mermaid
@@ -21,7 +25,7 @@ flowchart LR
     A[웹캠] --> B[MediaPipe<br/>손 랜드마크 21개]
     B --> C[관절 각도 계산<br/>벡터 내적]
     C --> D[EMA 필터<br/>떨림 제거]
-    D -->|UDP| E[관절 매핑<br/>config/joint_map.json]
+    D -->|UDP| E[관절 매핑<br/>config/joint_map.dg5f_right.json]
     E --> F[MuJoCo<br/>DG-5F 모델]
     D --> G[(CSV 기록)]
     G --> H[분석<br/>떨림·지연 지표]
@@ -31,6 +35,7 @@ flowchart LR
 |---|---|---|
 | `retarget/core.py` | 손 랜드마크 → 관절 각도, EMA 필터, 관절 범위 매핑 | numpy만 |
 | `retarget/mapping.py` | 사람 각도 → 로봇 관절 이름과 값 (JSON 설정으로 분리) | numpy만 |
+| `config/joint_map.dg5f_right*.json` | DG-5F 오른손 매핑 (MuJoCo용 `joint_*`, ROS 2용 `rj_dg_*`) | — |
 | `retarget/transport.py` | 프로세스 간 UDP 통신 (ROS 2 토픽으로 교체 예정) | 표준 라이브러리 |
 | `webcam_demo.py` | 손 추적, 각도 표시, CSV 기록, UDP 전송 | MediaPipe, OpenCV |
 | `teleop_mujoco.py` | UDP 수신 → MuJoCo 로봇 손 구동, 지연 통계 | MuJoCo |
@@ -55,9 +60,12 @@ flowchart LR
 
 ```bash
 make setup     # 가상환경, 패키지, 손 모델 다운로드, 테스트
+make model     # 테솔로 DG-5F 모델 받기
 make demo      # 1단계: 웹캠 손 추적
 make record    # 2단계: data/run.csv 로 기록
 make analyze   # 2단계: 분석 그래프
+make view      # 3단계: DG-5F 3D 확인
+make teleop    # 4단계: (다른 터미널에서 make send)
 ```
 자세한 설치 방법은 [docs/SETUP_MAC.md](docs/SETUP_MAC.md)를 보세요.
 

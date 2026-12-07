@@ -1,14 +1,18 @@
 # 자주 쓰는 명령 모음.  사용법: make <이름>   (예: make demo)
 PY      ?= .venv/bin/python
 MJPY    ?= .venv/bin/mjpython
-MODEL   ?= ../tesollo_model/CHANGE_ME.xml
-MAP     ?= config/joint_map.json
+MODEL   ?= ../tesollo_model/dg5f/dg5f_right.xml
+MAP     ?= config/joint_map.dg5f_right.json
 UDP     ?= 127.0.0.1:9870
 
-.PHONY: setup test demo record analyze inspect view teleop send
+.PHONY: setup model test demo record analyze inspect view teleop send
 
 setup:            ## 가상환경 + 패키지 + 손 모델 다운로드 + 테스트
 	bash scripts/setup_mac.sh
+
+model:            ## 테솔로 로봇 손 모델 받기 (프로젝트 폴더 옆에 tesollo_model 생성)
+	@[ -d ../tesollo_model ] && git -C ../tesollo_model pull --ff-only \
+	  || git clone --depth 1 https://github.com/tesollodelto/tesollo_model.git ../tesollo_model
 
 test:             ## 단위 테스트
 	$(PY) -m pytest -q
