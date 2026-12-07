@@ -1,0 +1,21 @@
+# push 할 때마다 핵심 로직 단위 테스트를 자동 실행 (README의 CI 배지가 이 결과를 보여줘요)
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      # retarget/ 는 numpy만 쓰도록 설계해서 테스트에 웹캠·MediaPipe·MuJoCo가 필요 없어요
+      - run: pip install numpy pytest
+      - run: python -m pytest -q

@@ -1,0 +1,17 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# 큰 파일 / 개인 데이터는 git에 올리지 않기
+models/*.task
+data/*.csv
+data/*.png
+screenshots/
+
+# 개인 설정 (예시 파일만 올림)
+config/joint_map.json
+
+# macOS
+.DS_Store
