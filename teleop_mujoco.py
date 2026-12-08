@@ -88,6 +88,8 @@ def main() -> None:
                     if teleop.step():
                         viewer.sync()
                     time.sleep(0.002)
+    except KeyboardInterrupt:
+        print('\n종료합니다.')
     finally:
         print(teleop.report())
         receiver.close()
