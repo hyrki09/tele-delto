@@ -18,6 +18,21 @@
 상위 리타게팅 노드가 보낸 관절 목표를 `hand_command_bridge`가 받아 컨트롤러로 전달하는 구조이고,
 리타게팅 노드 자리는 테스트용 `fake_target`으로 채워져 있습니다. 이 프로젝트의 목표는 **그 자리를 실제 사람 손 입력으로 대체**하는 것입니다.
 
+## ROS 2 연동 (테솔로 공식 드라이버, mock hardware)
+
+![ROS 2 webcam teleop](assets/ros2_webcam_teleop.gif)
+
+테솔로 튜토리얼의 `fake_target` 자리에 웹캠 입력 노드(`udp_to_hand_target`)를 넣어,
+브리지와 드라이버는 그대로 둔 채 RViz의 DG-5F를 사람 손으로 움직인다.
+
+| before (튜토리얼) | after (이 프로젝트) |
+|---|---|
+| ![](assets/rqt_graph_before.png) | ![](assets/rqt_graph_after.png) |
+
+- `/hand_target` 발행: 가짜 입력 29.6 Hz, 웹캠 입력 14.6 Hz (병목은 손 인식 구간)
+- 입력이 0.3초 끊기면 마지막 자세 유지 (테솔로 브리지 안전장치)
+- 실행 방법: [docs/ROS2.md](docs/ROS2.md)
+
 ## 구조
 
 ```mermaid
